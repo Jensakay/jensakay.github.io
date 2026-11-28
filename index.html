@@ -3,96 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jensakay Optic Identity — Gateway</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Jensakay Optic Identity</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top, #0c2442 0%, #070b14 75%);
-      color: #f1f5f9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .gateway-card {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      max-width: 460px;
+    html, body, iframe {
       width: 100%;
-      padding: 32px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-    .pulse {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: #0ea5e9; margin: 0 auto 14px;
-      box-shadow: 0 0 16px #0ea5e9, 0 0 32px #0ea5e9;
-      animation: blink 1.4s infinite alternate;
-    }
-    @keyframes blink {
-      from { opacity: 0.45; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1.1); }
-    }
-    h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
-    h1 span { color: #0ea5e9; }
-    p { font-size: 0.88rem; color: #94a3b8; margin-top: 10px; line-height: 1.5; }
-    .mono-box {
-      margin-top: 18px;
+      height: 100%;
+      border: none;
+      display: block;
       background: #070b14;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #38bdf8;
-      word-break: break-all;
     }
-    .btn-launch {
-      display: inline-block;
-      margin-top: 20px;
-      width: 100%;
-      padding: 13px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-    .btn-launch:hover { filter: brightness(1.1); }
   </style>
 </head>
 <body>
-  <div class="gateway-card">
-    <div class="pulse"></div>
-    <h1>JENSAKAY <span>OPTIC IDENTITY</span></h1>
-    <p id="status-text">Menghubungkan ke server diagnostik Fiber Optik Google Apps Script...</p>
-    <div class="mono-box" id="target-preview">Preparing secure endpoint...</div>
-    <a id="manual-link" href="#" class="btn-launch">BUKA APLIKASI SEKARANG →</a>
-  </div>
-
+  <iframe id="gas-frame" allow="clipboard-read; clipboard-write"></iframe>
   <script>
     const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbzDjYj2e9_NnQfRwOEcTaJHAXckjDQTTKw2zN5BChlfs5oHXAKGSDURv_PecjueagKlNw/exec";
-
-    (function initGateway() {
-      const currentSearch = window.location.search || "";
-      const finalUrl = GAS_EXEC_URL + currentSearch;
-
-      document.getElementById("target-preview").innerText = finalUrl;
-      document.getElementById("manual-link").href = finalUrl;
-
-      if (currentSearch.includes("page=verify")) {
-        document.getElementById("status-text").innerText = "Token verifikasi email terdeteksi. Mengarahkan ke halaman pembuatan Username & Password...";
-      }
-
-      setTimeout(function () {
-        window.location.replace(finalUrl);
-      }, 600);
-    })();
+    const params = window.location.search || "";
+    document.getElementById("gas-frame").src = GAS_EXEC_URL + params;
   </script>
 </body>
 </html>
