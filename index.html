@@ -2,39 +2,25 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>JENSAKAY OPTIC IDENTITY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jensakay Optic Identity</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #f1f5f9; }
-    
-    /* Container untuk mengontrol skala */
-    .wrapper {
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      transform-origin: top left;
-      /* Mengatur skala tampilan: 0.9 berarti 90% dari ukuran aslinya */
-      transform: scale(0.9); 
-      width: 111.11%; /* Kompensasi agar tetap memenuhi layar saat di-scale 0.9 */
-      height: 111.11%;
-    }
-
-    iframe { 
-      width: 100%; 
-      height: 100%; 
-      border: none; 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body, iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #070b14;
     }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <!-- PENTING: Ganti URL di bawah ini dengan URL Web App hasil New Version Deployment Anda -->
-    <iframe
-      src="https://script.google.com/macros/s/AKfycbzDjYj2e9_NnQfRwOEcTaJHAXckjDQTTKw2zN5BChlfs5oHXAKGSDURv_PecjueagKlNw/exec"
-      allowfullscreen
-      allow="fullscreen">
-    </iframe>
-  </div>
+  <iframe id="gas-frame" allow="clipboard-read; clipboard-write"></iframe>
+  <script>
+    const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbzDjYj2e9_NnQfRwOEcTaJHAXckjDQTTKw2zN5BChlfs5oHXAKGSDURv_PecjueagKlNw/exec";
+    const params = window.location.search || "";
+    document.getElementById("gas-frame").src = GAS_EXEC_URL + params;
+  </script>
 </body>
 </html>
